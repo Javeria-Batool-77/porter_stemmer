@@ -18,7 +18,7 @@ def get_user_choice() -> str:
 def run_interactive() -> None:
     while True:
         choice = get_user_choice()
-        if choice == "quit":
+        if choice in ("5", "quit"):
             print("Exiting...")
             return
 
@@ -39,6 +39,10 @@ def run_interactive() -> None:
                 print("Invalid choice. Please enter 'y' or 'n'.")
                 continue
             break
+
+        if cont == "n":
+            print("Exiting...")
+            return
 
 
 if __name__ == "__main__":
