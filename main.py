@@ -1,8 +1,14 @@
-"""Interactive command-line menu for the multilingual stemmer."""
+"""Command-line entry point for the multilingual stemmer.
 
-from stemmer import process_file
+Runs a single language non-interactively when --language is given,
+otherwise falls back to the interactive menu.
+"""
 
-LANGUAGES = ["english", "spanish", "french", "german"]
+import argparse
+
+from stemmer import LANGUAGE_STEMMERS, process_file
+
+LANGUAGES = list(LANGUAGE_STEMMERS.keys())
 
 
 def get_user_choice() -> str:
@@ -45,5 +51,23 @@ def run_interactive() -> None:
             return
 
 
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Multilingual Porter/Snowball stemmer.")
+    parser.add_argument("--language", choices=LANGUAGES, help="Language to stem.")
+    parser.add_argument("--input", help="Path to the input word list (default: data/Input<Language>.txt).")
+    parser.add_argument("--output", help="Path to write stemmed output (default: Output<Language>.txt).")
+    return parser
+
+
+def main() -> None:
+    args = build_arg_parser().parse_args()
+    if args.language:
+        input_file = args.input or f"data/Input{args.language.title()}.txt"
+        output_file = args.output or f"Output{args.language.title()}.txt"
+        process_file(args.language, input_file, output_file)
+    else:
+        run_interactive()
+
+
 if __name__ == "__main__":
-    run_interactive()
+    main()
