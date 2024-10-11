@@ -25,7 +25,7 @@ def process_file(language: str, input_file: str, output_file: str) -> None:
                 if not word:
                     continue
                 stemmed = stem_word(word, language)
-                outfile.write(f"{stemmed}\n")
+                outfile.write(f"{word} -> {stemmed}\n")
         print(f"Stemmed words written to {output_file}")
     except FileNotFoundError:
         print(f"Error: File {input_file} not found.")
